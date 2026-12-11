@@ -9,8 +9,6 @@ import {
   Input,
   Textarea,
 } from "@/components";
-import { GenerateSystemPrompt } from "./Generate";
-import { SparklesIcon } from "lucide-react";
 
 interface CreateEditDialogProps {
   isOpen: boolean;
@@ -28,7 +26,6 @@ interface CreateEditDialogProps {
     }>
   >;
   onSave: () => void;
-  onGenerate: (prompt: string, promptName: string) => void;
   isEditing?: boolean;
   isSaving?: boolean;
 }
@@ -39,7 +36,6 @@ export const CreateEditDialog = ({
   form,
   setForm,
   onSave,
-  onGenerate,
   isEditing = false,
   isSaving = false,
 }: CreateEditDialogProps) => {
@@ -53,19 +49,14 @@ export const CreateEditDialog = ({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[600px] max-h-[85vh] flex flex-col p-0">
         <DialogHeader className="mt-4 px-6 shrink-0">
-          <div className="flex items-center justify-between">
-            <div>
-              <DialogTitle>
-                {isEditing ? "Edit System Prompt" : "Create System Prompt"}
-              </DialogTitle>
-              <DialogDescription className="mt-1">
-                {isEditing
-                  ? "Update your system prompt details below."
-                  : "Define a new AI behavior and personality."}
-              </DialogDescription>
-            </div>
-            <GenerateSystemPrompt onGenerate={onGenerate} />
-          </div>
+          <DialogTitle>
+            {isEditing ? "Edit System Prompt" : "Create System Prompt"}
+          </DialogTitle>
+          <DialogDescription className="mt-1">
+            {isEditing
+              ? "Update your system prompt details below."
+              : "Define a new AI behavior and personality."}
+          </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4 px-6 overflow-y-auto flex-1">
           <div className="space-y-2">
@@ -106,16 +97,13 @@ export const CreateEditDialog = ({
             Cancel
           </Button>
           <Button onClick={handleSave} disabled={!isFormValid || isSaving}>
-            {isSaving ? (
-              <>
-                <SparklesIcon className="h-4 w-4 animate-pulse" />
-                {isEditing ? "Updating..." : "Creating..."}
-              </>
-            ) : isEditing ? (
-              "Update"
-            ) : (
-              "Create"
-            )}
+            {isSaving
+              ? isEditing
+                ? "Updating..."
+                : "Creating..."
+              : isEditing
+                ? "Update"
+                : "Create"}
           </Button>
         </DialogFooter>
       </DialogContent>
